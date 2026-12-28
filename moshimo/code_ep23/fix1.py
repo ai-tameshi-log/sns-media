@@ -1,0 +1,20 @@
+s=open('scenes.js').read()
+def r(a,b,n=1):
+    global s
+    assert a in s,a; s=s.replace(a,b) if n==0 else s.replace(a,b,n)
+r("fr.position.set(0,3.05,-3.0)","fr.position.set(0,2.85,-3.0)")
+r("shot(c,eo(t,0,1.4),[.25,1.15,4.7],[0,1.45,5.4],[0,1.25,0],[0,1.45,-.6],t):shot(c,ez(t,1.5,4),[0,1.45,5.4],[0,2.0,7.0],[0,1.45,-.6],[0,1.5,-1],t)","shot(c,eo(t,0,1.4),[.25,1.3,5.7],[0,1.5,6.2],[0,1.72,0],[0,1.8,-.6],t):shot(c,ez(t,1.5,4),[0,1.5,6.2],[0,2.0,7.4],[0,1.8,-.6],[0,1.75,-1],t)")
+r("const x=cross();x.position.set(.62,.95,1.0);s.add(x);cr","const x=cross(.4);x.position.set(.62,.32,1.0);s.add(x);cr")
+r("const cross=(k=1)=>{const p=spr(1.1,1.1","const cross=(k=.8)=>{const p=spr(k,k")
+r("[.9,.5,3.0],[.55,.55,3.5],[0,.42,.7],[0,.62,.6]","[.9,.4,3.5],[.45,.6,4.1],[0,.5,.7],[0,.72,.6]")
+r("cb.position.set(1.0,1.25,-.9)","cb.position.set(.72,1.35,-1.2)");r("box(.1,1,.1,C.woodD,1,.3,-1.0)","box(.1,1.1,.1,C.woodD,.72,.35,-1.3)")
+r("lerp(-1.7,-.42","lerp(-1.05,-.42")
+r("[-.85,0,.85].forEach((x,i)=>{at(T[i],x,0,i===1?.6:.2)","[-.95,-.2,.5].forEach((x,i)=>{at(T[i],x,0,i===1?.6:.2)")
+r("pl.position.set(1.42,0,.35)","pl.position.set(1.05,0,.35)");r("g.position.set(1.42,1.16,.4)","g.position.set(1.05,1.16,.4)")
+r("[.4,1.35,6.6],[0,1.45,5.9]","[.4,1.35,6.9],[0,1.45,6.3]")
+r("[-1.05,.0,1.05].map((x,i)=>{const q=tramp","[-.9,.0,.9].map((x,i)=>{const q=tramp")
+open('scenes.js','w').write(s)
+m=open('main.js').read()
+i=m.index(" if(i===4){const v=price4"); j=m.index(" if(i===3){",i); m=m[:i]+m[j:]
+m=m.replace("['置き去り',R]],0,0,128)","['置き去り',R]],0,0,112)")
+open('main.js','w').write(m)

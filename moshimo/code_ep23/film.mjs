@@ -1,0 +1,7 @@
+import {createRequire} from 'module';import fs from 'fs';
+let pw;try{pw=createRequire(import.meta.url)('playwright')}catch{pw=createRequire('/opt/npm-tools/node_modules/')('playwright')}
+const [,,A,B,DIR='fr',STEP='1']=process.argv;const b=await pw.chromium.launch({args:['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist']});const p=await b.newPage();p.on('pageerror',e=>console.log('ERR',e.message));p.on('console',m=>{if(m.type()==='error')console.log('CON',m.text())});
+await p.setContent('<body></body>');await p.addScriptTag({path:'bundle.js'});await p.waitForFunction('window.READY');fs.mkdirSync(DIR,{recursive:true});
+if(A==='list'){const info=await p.evaluate('window.INFO');const ts=B.split(',').map(Number);for(const t of ts){await p.evaluate(t=>{window.renderAt(t)},t);const d=await p.evaluate(t=>window.renderAt(t,.8),t);fs.writeFileSync(`${DIR}/t${t.toFixed(2)}.jpg`,Buffer.from(d.split(',')[1],'base64'))}console.log(JSON.stringify(info));await b.close();process.exit(0)}
+let first=true;for(let i=+A;i<+B;i+=+STEP){const f=`${DIR}/${String(i).padStart(5,'0')}.jpg`;if(fs.existsSync(f))continue;if(first){await p.evaluate(t=>{window.renderAt(t);window.renderAt(t)},i/30);first=false}
+const d=await p.evaluate(t=>window.renderAt(t),i/30);fs.writeFileSync(f+'.tmp',Buffer.from(d.split(',')[1],'base64'));fs.renameSync(f+'.tmp',f)}await b.close();console.log('done',A,B);
